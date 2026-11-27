@@ -1,584 +1,397 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rohit Kumar Dubey | AI Engineer</title>
+  <title>Rohit Kumar Dubey | Applied AI Engineer</title>
+  <meta name="description" content="Rohit Kumar Dubey, Applied AI Engineer. Confidence-gated AI agents, RAG systems and workflow automation with human-in-the-loop review." />
+  <meta name="theme-color" content="#000000" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="stylesheet" href="style.css?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
 
-  <div class="float-layer" id="floatLayer"></div>
-  <canvas id="neuralCanvas"></canvas>
+  <!-- shared icons -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-li" viewBox="0 0 24 24"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
+  </svg>
+
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
 
   <!-- NAV -->
-  <nav id="navbar">
-    <div class="nav-logo">RKD<span class="accent">.</span></div>
-    <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#certifications">Certs</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <a class="btn-nav" href="assets/Rohit_Kumar_Dubey_Agentic_AI_Engineer.pdf" target="_blank">Resume</a>
-    <button class="hamburger" id="hamburger" aria-label="Menu">
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
-    </button>
-  </nav>
+  <header class="nav" id="nav">
+    <a href="#top" class="logo" aria-label="Home"><span class="logo-mark"></span>rkd<span class="logo-slash">/</span>ai</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#method">Method</a>
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#stack">Stack</a>
+      <a href="#certs">Certs</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-solid btn-sm nav-cv" href="assets/Rohit_Kumar_Dubey_Agentic_AI_Engineer.pdf" target="_blank" rel="noopener">Resume</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
 
-  <!-- HERO -->
-  <section id="hero">
-    <div class="hero-inner">
-      <div class="hero-content">
+  <main id="top">
 
-        <div class="hero-badge">
-          <span class="badge-dot"></span>
-          Open to opportunities
-        </div>
-
-        <h1 class="hero-name">
-          <span class="glitch" data-text="Rohit Kumar">Rohit Kumar</span><br />
-          <span class="glitch accent-text" data-text="Dubey">Dubey</span>
-        </h1>
-
-        <div class="hero-title-row">
-          <span class="typewriter" id="typewriter"></span><span class="cursor">|</span>
-        </div>
-
-        <p class="hero-tagline">
-          Building production LLM applications
-          <span class="dot-sep">•</span>
-          Automation Workflows
-          <span class="dot-sep">•</span>
-          GenAI
-          <span class="dot-sep">•</span>
-          RAG
-        </p>
-
-        <p class="hero-bio">
-          Applied AI Engineer with hands-on experience designing and deploying multi-agent LLM systems, RAG pipelines,
-          and AI automation workflows using Python, LangChain, FastAPI, n8n, and Claude API. Strong DevOps foundation
-          across AWS, Docker, and Kubernetes.
-        </p>
-
-        <div class="hero-cta">
-          <a href="#contact" class="btn-primary">Get In Touch</a>
-          <a href="assets/Rohit_Kumar_Dubey_Agentic_AI_Engineer.pdf" target="_blank" class="btn-secondary">
-            Download Resume
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
-          </a>
-        </div>
-
-        <div class="hero-stats">
-          <div class="stat">
-            <span class="stat-num">100%</span>
-            <span class="stat-label">Citation-backed</span>
-          </div>
-          <div class="stat-divider"></div>
-          <div class="stat">
-            <span class="stat-num">33%</span>
-            <span class="stat-label">Forecast accuracy</span>
-          </div>
-          <div class="stat-divider"></div>
-          <div class="stat">
-            <span class="stat-num">35%</span>
-            <span class="stat-label">Deploy time cut</span>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Orbit Visual -->
-      <div class="hero-visual">
-        <!-- ring-1: 5 icons at 72deg spacing -->
-        <div class="orbit-ring ring-1">
-          <div class="orbit-icon" style="--angle:0deg" title="Python">
-            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/python.svg" alt="Python" />
-          </div>
-          <div class="orbit-icon" style="--angle:90deg" title="Docker">
-            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/docker.svg" alt="Docker" />
-          </div>
-          <div class="orbit-icon" style="--angle:180deg" title="AWS">
-            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/amazonaws.svg" alt="AWS" />
-          </div>
-          <div class="orbit-icon" style="--angle:270deg" title="Azure">
-            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/microsoftazure.svg" alt="Azure" />
-          </div>
-        </div>
-        <!-- ring-2: 5 icons — all confirmed slugs in simple-icons v10 -->
-        <div class="orbit-ring ring-2">
-          <div class="orbit-icon" style="--angle:36deg" title="Kubernetes">
-            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/kubernetes.svg" alt="Kubernetes" />
-          </div>
-          <div class="orbit-icon" style="--angle:108deg" title="Terraform">
-            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/terraform.svg" alt="Terraform" />
-          </div>
-          <div class="orbit-icon" style="--angle:180deg" title="FastAPI">
-            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/fastapi.svg" alt="FastAPI" />
-          </div>
-          <div class="orbit-icon" style="--angle:252deg" title="OpenAI">
-            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/openai.svg" alt="OpenAI" />
-          </div>
-          <div class="orbit-icon" style="--angle:324deg" title="Git">
-            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/git.svg" alt="Git" />
-          </div>
-        </div>
-        <div class="hero-avatar-wrap">
-          <div class="avatar-glow"></div>
-          <div class="avatar-initials">RKD</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about">
-    <div class="section-container">
-      <div class="section-label">// about</div>
-      <h2 class="section-title">Building Intelligent<br /><span class="accent-text">AI Systems</span></h2>
-
-      <div class="about-grid">
-        <div class="about-text">
-          <p>
-            I'm an Applied AI Engineer with hands-on experience designing and deploying multi-agent LLM systems,
-            RAG pipelines, and AI automation workflows using Python, LangChain, FastAPI, n8n, and Claude API.
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="status"><span class="pulse"></span>Available now · United Kingdom · Open to relocate</p>
+          <h1 class="hero-name">
+            <span class="line"><span data-scramble>Rohit</span></span>
+            <span class="line"><span data-scramble>Kumar</span></span>
+            <span class="line outline"><span data-scramble>Dubey</span></span>
+          </h1>
+          <p class="hero-role">Applied AI Engineer <span class="sep">/</span> <span id="rotator">AI agents</span><span class="caret"></span></p>
+          <p class="hero-lede">
+            I build AI systems that know when to stop and ask a human. Multi-agent RAG, structured
+            extraction and workflow automation, each with confidence gating, logged decisions
+            and an evaluation set behind it.
           </p>
-          <p>
-            I've shipped production-grade systems including a seven-agent NHS health assistant with confidence
-            gating and human-in-the-loop escalation, a citation-enforced legal contract analysis tool, and a
-            Claude Vision sales automation pipeline processing enquiries in under 30 seconds.
-          </p>
-          <p>
-            I'm completing my M.Sc. in Computing Science at the University of Glasgow and actively looking
-            for roles as an AI Engineer or Gen AI Engineer.
-          </p>
-          <div class="about-chips">
-            <span class="chip">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/></svg>
-              M.Sc. Computing Science, Glasgow
-            </span>
-            <span class="chip">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
-              Glasgow, UK
-            </span>
-            <span class="chip">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0M12 12.75h.008v.008H12v-.008z"/></svg>
-              Immediately available
-            </span>
+          <div class="hero-cta">
+            <a href="#work" class="btn btn-solid">See the work <svg><use href="#i-arrow"/></svg></a>
+            <a href="#contact" class="btn btn-ghost">Get in touch</a>
           </div>
+          <dl class="hero-stats">
+            <div><dt><span data-count="40">0</span>%</dt><dd>less manual processing<br/>at Chilos Burger</dd></div>
+            <div><dt><span data-count="0.92" data-dec="2">0</span>+</dt><dd>extraction accuracy<br/>EnquiryFlow</dd></div>
+            <div><dt><span data-count="6">0</span></dt><dd>AI systems built<br/>and documented</dd></div>
+          </dl>
         </div>
 
-        <div class="about-cards">
-          <div class="info-card">
-            <div class="info-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 002.25-2.25V6.75a2.25 2.25 0 00-2.25-2.25H6.75A2.25 2.25 0 004.5 6.75v10.5a2.25 2.25 0 002.25 2.25zm.75-12h9v9h-9v-9z"/></svg>
-            </div>
-            <h4>AI Agents and LLMs</h4>
-            <p>Building production AI agents, LLM-powered systems, and agentic workflows with modern tooling.</p>
+        <!-- Agent console -->
+        <aside class="console" aria-label="Illustrative agent trace">
+          <div class="console-bar">
+            <span class="dots"><i></i><i></i><i></i></span>
+            <span class="console-title">triage-agent · live trace</span>
+            <span class="console-tag">demo</span>
           </div>
-          <div class="info-card">
-            <div class="info-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 010 3.75H5.625a1.875 1.875 0 010-3.75z"/></svg>
+          <div class="console-body">
+            <div class="console-in">
+              <span class="k">input</span>
+              <p id="cIn">&nbsp;</p>
             </div>
-            <h4>RAG Pipelines</h4>
-            <p>Designing retrieval-augmented generation systems with citation-backed, grounded outputs.</p>
-          </div>
-          <div class="info-card">
-            <div class="info-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <ol class="console-log" id="cLog"></ol>
+            <div class="console-meter">
+              <div class="meter-head"><span>confidence</span><span id="cConf">0.00</span></div>
+              <div class="meter"><div class="meter-fill" id="cFill"></div><div class="meter-gate" title="Gate at 0.7"><span>0.7</span></div></div>
             </div>
-            <h4>Workflow Automation</h4>
-            <p>Translating business processes into AI automation solutions using n8n and custom integrations.</p>
-          </div>
-          <div class="info-card">
-            <div class="info-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z"/></svg>
+            <div class="console-out">
+              <span class="k">decision</span>
+              <span class="decision" id="cDec">waiting</span>
             </div>
-            <h4>Cloud and DevOps</h4>
-            <p>Deploying scalable infrastructure on AWS and Azure using Docker, Kubernetes, and Terraform.</p>
           </div>
-        </div>
+          <p class="console-note">Illustrative trace modelled on the CaseRelay gate. Rules run first, then the model, then seven checks.</p>
+        </aside>
       </div>
 
-      <div class="roles-section">
-        <p class="roles-label">Open to roles as</p>
-        <div class="roles-list">
-          <span class="role-pill active">AI Engineer</span>
-          <span class="role-pill active">Gen AI Engineer</span>
-          <span class="role-pill">Platform Engineer</span>
-          <span class="role-pill">DevOps / Cloud Engineer</span>
-        </div>
+      <a href="#method" class="scroll-hint" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Claude API</span><span>n8n</span><span>Power Automate</span><span>Dataverse</span><span>Power Apps</span><span>Groq</span><span>LLaMA 3.3 70B</span><span>RAG</span><span>Supabase pgvector</span><span>ChromaDB</span><span>FastAPI</span><span>Python</span><span>Claude Vision</span><span>Structured Output</span><span>Human in the Loop</span><span>Docker</span><span>Kubernetes</span><span>Terraform</span><span>AWS</span>
+        <span>Claude API</span><span>n8n</span><span>Power Automate</span><span>Dataverse</span><span>Power Apps</span><span>Groq</span><span>LLaMA 3.3 70B</span><span>RAG</span><span>Supabase pgvector</span><span>ChromaDB</span><span>FastAPI</span><span>Python</span><span>Claude Vision</span><span>Structured Output</span><span>Human in the Loop</span><span>Docker</span><span>Kubernetes</span><span>Terraform</span><span>AWS</span>
       </div>
     </div>
-  </section>
 
-  <!-- SKILLS -->
-  <section id="skills">
-    <div class="section-container">
-      <div class="section-label">// tech stack</div>
-      <h2 class="section-title">Skills and <span class="accent-text">Technologies</span></h2>
+    <!-- METHOD -->
+    <section id="method" class="section">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="sec-idx">01 / method</span>
+          <h2 data-scramble>How I build</h2>
+          <p class="sec-sub">Model confidence alone is unreliable. In CaseRelay, 29 of 37 first-run answers scored exactly 0.95, and all six wrong answers scored 0.95 or higher. So every system I build routes on more than one signal and keeps a human in the loop.</p>
+        </header>
 
-      <div class="skills-grid">
-
-        <div class="skill-group">
-          <div class="skill-group-header">
-            <span class="skill-group-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>
-            </span>
-            <h3>AI and Automation</h3>
-          </div>
-          <div class="skill-tags">
-            <span class="stag stag-ai">AI Agents</span>
-            <span class="stag stag-ai">Multi-Agent Orchestration</span>
-            <span class="stag stag-ai">Workflow Automation</span>
-            <span class="stag stag-ai">n8n</span>
-            <span class="stag stag-ai">LLM Integration</span>
-            <span class="stag stag-ai">Prompt Engineering</span>
-            <span class="stag stag-ai">RAG</span>
-            <span class="stag stag-ai">LangChain</span>
-            <span class="stag stag-ai">Conversational Memory</span>
-            <span class="stag stag-ai">Confidence Scoring</span>
-            <span class="stag stag-ai">Human-in-the-Loop</span>
-            <span class="stag stag-ai">Agentic Workflows</span>
-            <span class="stag stag-ai">Claude API</span>
-            <span class="stag stag-ai">Groq</span>
-            <span class="stag stag-ai">LLaMA</span>
-            <span class="stag stag-ai">Hugging Face</span>
-            <span class="stag stag-ai">OpenAI API</span>
-          </div>
+        <div class="pipeline reveal" aria-label="Pipeline diagram: input, rules, model, gate, then auto-resolve or human review, both logged">
+          <svg viewBox="0 0 1000 260" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#fff"/></marker>
+            </defs>
+            <g class="edges">
+              <path d="M130 130 H200" marker-end="url(#ah)"/>
+              <path d="M330 130 H400" marker-end="url(#ah)"/>
+              <path d="M530 130 H590" marker-end="url(#ah)"/>
+              <path d="M690 112 C730 112 730 60 770 60" marker-end="url(#ah)"/>
+              <path d="M690 148 C730 148 730 200 770 200" marker-end="url(#ah)" class="dash"/>
+            </g>
+            <g class="flow">
+              <path d="M130 130 H200"/><path d="M330 130 H400"/><path d="M530 130 H590"/>
+              <path d="M690 112 C730 112 730 60 770 60"/><path d="M690 148 C730 148 730 200 770 200"/>
+            </g>
+            <g class="node"><rect x="20" y="100" width="110" height="60" rx="12"/><text x="75" y="126">Input</text><text x="75" y="145" class="s">email · ticket</text></g>
+            <g class="node"><rect x="200" y="100" width="130" height="60" rx="12"/><text x="265" y="126">Rule check</text><text x="265" y="145" class="s">injection · too short</text></g>
+            <g class="node"><rect x="400" y="100" width="130" height="60" rx="12"/><text x="465" y="126">LLM</text><text x="465" y="145" class="s">JSON · temp 0</text></g>
+            <g class="node gate"><path d="M640 85 L695 130 L640 175 L585 130Z"/><text x="640" y="127">Gate</text><text x="640" y="145" class="s">7 checks</text></g>
+            <g class="node solid"><rect x="770" y="30" width="200" height="60" rx="12"/><text x="870" y="56">Auto-resolve</text><text x="870" y="75" class="s">passes every check</text></g>
+            <g class="node"><rect x="770" y="170" width="200" height="60" rx="12" class="dashed"/><text x="870" y="196">Human review</text><text x="870" y="215" class="s">reason recorded</text></g>
+          </svg>
         </div>
 
-        <div class="skill-group">
-          <div class="skill-group-header">
-            <span class="skill-group-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 7.5l3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0021 18V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v12a2.25 2.25 0 002.25 2.25z"/></svg>
-            </span>
-            <h3>Programming</h3>
-          </div>
-          <div class="skill-tags">
-            <span class="stag stag-lang">Python</span>
-            <span class="stag stag-lang">Java</span>
-            <span class="stag stag-lang">SQL</span>
-            <span class="stag stag-lang">Bash</span>
-            <span class="stag stag-lang">JSON</span>
-            <span class="stag stag-lang">Webhooks</span>
-          </div>
-        </div>
-
-        <div class="skill-group">
-          <div class="skill-group-header">
-            <span class="skill-group-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M14.25 9.75L16.5 12l-2.25 2.25m-4.5 0L7.5 12l2.25-2.25M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z"/></svg>
-            </span>
-            <h3>Frameworks and APIs</h3>
-          </div>
-          <div class="skill-tags">
-            <span class="stag stag-fw">FastAPI</span>
-            <span class="stag stag-fw">REST APIs</span>
-            <span class="stag stag-fw">Next.js</span>
-            <span class="stag stag-fw">Streamlit</span>
-          </div>
-        </div>
-
-        <div class="skill-group">
-          <div class="skill-group-header">
-            <span class="skill-group-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z"/></svg>
-            </span>
-            <h3>Cloud and Infra</h3>
-          </div>
-          <div class="skill-tags">
-            <span class="stag stag-cloud">AWS</span>
-            <span class="stag stag-cloud">Azure</span>
-            <span class="stag stag-cloud">Docker</span>
-            <span class="stag stag-cloud">Kubernetes</span>
-            <span class="stag stag-cloud">Terraform</span>
-            <span class="stag stag-cloud">CI/CD</span>
-            <span class="stag stag-cloud">Git</span>
-            <span class="stag stag-cloud">Linux</span>
-            <span class="stag stag-cloud">Cloudflare</span>
-            <span class="stag stag-cloud">Supabase</span>
-            <span class="stag stag-cloud">PostgreSQL</span>
-            <span class="stag stag-cloud">pgvector</span>
-            <span class="stag stag-cloud">ChromaDB</span>
-          </div>
-        </div>
-
-        <div class="skill-group">
-          <div class="skill-group-header">
-            <span class="skill-group-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
-            </span>
-            <h3>Data</h3>
-          </div>
-          <div class="skill-tags">
-            <span class="stag stag-data">Data Preprocessing</span>
-            <span class="stag stag-data">EDA</span>
-            <span class="stag stag-data">Feature Engineering</span>
-            <span class="stag stag-data">Power BI</span>
-          </div>
-        </div>
-
+        <ol class="steps">
+          <li class="reveal"><span class="step-n">01</span><h3>Map the process</h3><p>Current and future state first, so the automation fits how people already work.</p></li>
+          <li class="reveal"><span class="step-n">02</span><h3>Constrain the model</h3><p>Fixed JSON schemas, temperature 0, validation with retries, and rules that run before the model sees anything.</p></li>
+          <li class="reveal"><span class="step-n">03</span><h3>Gate the decision</h3><p>Auto-resolve only what passes every check. Anything uncertain goes to a person with the reason attached.</p></li>
+          <li class="reveal"><span class="step-n">04</span><h3>Log and evaluate</h3><p>Every decision is logged and replayable. Labelled sets and holdouts tell me whether a change actually helped.</p></li>
+        </ol>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- PROJECTS -->
-  <section id="projects">
-    <div class="section-container">
-      <div class="section-label">// projects</div>
-      <h2 class="section-title">Featured <span class="accent-text">Projects</span></h2>
-      <div class="projects-grid">
+    <!-- WORK -->
+    <section id="work" class="section">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="sec-idx">02 / work</span>
+          <h2 data-scramble>Selected systems</h2>
+          <p class="sec-sub">Six projects, each documented in its README. Most built with Claude Code, most orchestrated in n8n or Power Automate.</p>
+        </header>
 
-        <div class="project-card featured reveal">
-          <div class="project-header">
-            <div class="project-num">01</div>
-            <div class="project-header-right">
-              <span class="project-date">Apr. 2026</span>
-              <a href="https://github.com/roger-rkd/enquiryflow" target="_blank" rel="noopener" class="proj-link">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                GitHub
-              </a>
+        <div class="projects">
+
+          <!-- CaseRelay -->
+          <article class="proj proj-xl reveal">
+            <div class="proj-top">
+              <span class="proj-n">P.01</span><span class="proj-date">Oct. 2026</span>
+              <div class="proj-links"><a href="https://github.com/roger-rkd/CaseRelay" target="_blank" rel="noopener" aria-label="CaseRelay on GitHub"><svg><use href="#i-gh"/></svg>Code</a></div>
             </div>
-          </div>
-          <h3 class="project-title">EnquiryFlow: AI Powered Sales Enquiry Processor</h3>
-          <ul class="project-bullets">
-            <li>Built an end-to-end AI automation pipeline integrating Claude API and Gmail API via n8n, automatically extracting structured JSON from customer enquiry emails and technical drawings with zero manual data entry.</li>
-            <li>Engineered dual-path routing with Claude Vision for SVG drawing extraction and confidence scoring (0.0–1.0), achieving 0.92+ accuracy across 20+ real-world test runs in under 30 seconds.</li>
-          </ul>
-          <div class="project-stack">
-            <span>n8n</span><span>Claude API</span><span>Claude Vision</span><span>Gmail API</span><span>Google Sheets</span>
-          </div>
-          <div class="project-badge">AI Agent · Workflow Automation</div>
-        </div>
-
-        <div class="project-card reveal">
-          <div class="project-header">
-            <div class="project-num">02</div>
-            <div class="project-header-right">
-              <span class="project-date">Feb. 2026</span>
-              <a href="https://github.com/roger-rkd/asknora" target="_blank" rel="noopener" class="proj-link">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                GitHub
-              </a>
-              <a href="https://www.asknora.co.uk" target="_blank" rel="noopener" class="proj-link proj-link--live">
-                Live
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
-              </a>
-            </div>
-          </div>
-          <h3 class="project-title">AskNora: AI Powered NHS Health Assistant</h3>
-          <ul class="project-bullets">
-            <li>Designed a safety-focused multi-agent RAG system with seven specialist AI agents, routing patient queries across 7 intent categories using LLaMA 3.3 70B and Supabase vector search.</li>
-            <li>Engineered confidence gating (threshold: 0.7) and human-in-the-loop escalation with hardcoded emergency routing, achieving consistent above 0.7 accuracy across 100+ test conversations.</li>
-          </ul>
-          <div class="project-stack">
-            <span>n8n</span><span>Groq LLaMA 3.3 70B</span><span>Supabase</span><span>Next.js</span><span>Vercel</span>
-          </div>
-          <div class="project-badge">Multi-Agent · RAG · Production</div>
-        </div>
-
-        <div class="project-card reveal">
-          <div class="project-header">
-            <div class="project-num">03</div>
-            <div class="project-date">Jan. 2026</div>
-          </div>
-          <h3 class="project-title">ContractIQ: RAG Based Legal Contract Analysis</h3>
-          <ul class="project-bullets">
-            <li>Built a clause-grounded legal contract analysis system addressing hallucination and trust failures in generic LLM tools, prioritising precision and citation-backed outputs over broad answer coverage.</li>
-            <li>Implemented a Retrieval Augmented Generation pipeline with clause-aware chunking, ChromaDB vector store, and automatic refusal enforcing 100% citation-backed responses when retrieval confidence was insufficient.</li>
-          </ul>
-          <div class="project-stack">
-            <span>Python</span><span>FastAPI</span><span>LLMs</span><span>ChromaDB</span><span>Streamlit</span>
-          </div>
-          <div class="project-badge">RAG · Legal AI · CitationVerified</div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- EXPERIENCE -->
-  <section id="experience">
-    <div class="section-container">
-      <div class="section-label">// experience</div>
-      <h2 class="section-title">Work <span class="accent-text">Experience</span></h2>
-      <div class="timeline">
-
-        <div class="timeline-item reveal">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <div class="timeline-meta">
-              <span class="timeline-date">Jun. 2024 – Present</span>
-              <span class="timeline-type work">Current</span>
-            </div>
-            <h3>AI Automation Engineer</h3>
-            <h4>Chilos Burger Ltd. · Glasgow, United Kingdom</h4>
-            <ul class="timeline-bullets">
-              <li>Identified key automation opportunities across invoice and payroll, stock and inventory management, and customer support workflows in a fast-paced food retail environment to reduce operational overhead.</li>
-              <li>Designed and deployed end-to-end n8n automation pipelines with human-in-the-loop manager routing, reducing manual processing time by 40% and improving operational accuracy across billing, scheduling, and feedback handling.</li>
+            <h3>CaseRelay</h3>
+            <p class="proj-kicker">Confidence-gated triage for legal client enquiries</p>
+            <p class="proj-desc">Classifies each enquiry into Commercial, Employment, Property, Dispute or Other. It auto-resolves only what passes seven checks, and sends everything else to a reviewer with the escalation reason recorded. A Try/Catch scope sends any model or connector failure to human review.</p>
+            <ul class="proj-metrics">
+              <li><strong><span data-count="94.6" data-dec="1">0</span>%</strong><span>category accuracy, dev set (v3, up from 83.8%)</span></li>
+              <li><strong>6 → <span data-count="0">0</span></strong><span>wrong categories auto-resolved on dev, v1 to committed gate</span></li>
+              <li><strong>12/12</strong><span>correct on the final holdout, 7 of 8 escalations caught</span></li>
             </ul>
-            <div class="timeline-tags">
-              <span>n8n</span><span>AI Automation</span><span>Human-in-the-Loop</span><span>Workflow Design</span><span>Operational AI</span>
-            </div>
-          </div>
-        </div>
+            <p class="proj-foot">61 labelled enquiries across a dev set and two holdouts. Built and tested in a Power Platform developer environment, £0 infrastructure.</p>
+            <div class="tags"><span>Power Automate</span><span>Dataverse</span><span>Power Apps</span><span>Custom connector</span><span>Groq gpt-oss-20b</span><span>Security roles</span></div>
+          </article>
 
-        <div class="timeline-item reveal">
-          <div class="timeline-dot"></div>
-          <div class="timeline-content">
-            <div class="timeline-meta">
-              <span class="timeline-date">Aug. 2022 – Sep. 2023</span>
-              <span class="timeline-type past">Previous</span>
+          <!-- AskNora -->
+          <article class="proj proj-lg reveal">
+            <div class="proj-top">
+              <span class="proj-n">P.02</span><span class="proj-date">Feb. 2026</span>
+              <div class="proj-links">
+                <a href="https://github.com/roger-rkd/asknora/blob/master/README.md" target="_blank" rel="noopener" aria-label="AskNora on GitHub"><svg><use href="#i-gh"/></svg>Code</a>
+                <a href="https://www.asknora.co.uk" target="_blank" rel="noopener" class="live">Live<svg><use href="#i-arrow"/></svg></a>
+              </div>
             </div>
-            <h3>Junior DevOps Engineer</h3>
-            <h4>BN Technology · Ghaziabad, India</h4>
-            <ul class="timeline-bullets">
-              <li>Designed and implemented CI/CD pipelines using Terraform, Docker, and Kubernetes across AWS and Oracle Cloud, reducing deployment time by 35% and improving release reliability across multiple client-facing platforms.</li>
-              <li>Standardised automated deployment and cloud infrastructure processes across development and production environments, reducing environment inconsistencies and manual intervention significantly.</li>
+            <h3>AskNora</h3>
+            <p class="proj-kicker">Multi-agent RAG health assistant, NHS-style</p>
+            <p class="proj-desc">Seven specialist agents route patient queries across 7 intent categories using LLaMA 3.3 70B and Supabase vector search, with hardcoded emergency routing and human-in-the-loop escalation. Publicly launched on a Hetzner VPS behind a Cloudflare Tunnel.</p>
+            <ul class="proj-metrics">
+              <li><strong><span data-count="7">0</span></strong><span>specialist agents</span></li>
+              <li><strong><span data-count="100">0</span>+</strong><span>test conversations above 0.7 accuracy</span></li>
+              <li><strong>0</strong><span>governance failures</span></li>
             </ul>
-            <div class="timeline-tags">
-              <span>CI/CD</span><span>Terraform</span><span>Docker</span><span>Kubernetes</span><span>AWS</span><span>Oracle Cloud</span>
+            <div class="tags"><span>n8n</span><span>Groq LLaMA 3.3 70B</span><span>Supabase pgvector</span><span>Next.js</span><span>Vercel</span></div>
+          </article>
+
+          <!-- EnquiryFlow -->
+          <article class="proj proj-lg reveal">
+            <div class="proj-top">
+              <span class="proj-n">P.03</span><span class="proj-date">Apr. 2026</span>
+              <div class="proj-links"><a href="https://github.com/roger-rkd/enquiryflow/tree/main" target="_blank" rel="noopener" aria-label="EnquiryFlow on GitHub"><svg><use href="#i-gh"/></svg>Code</a></div>
             </div>
-          </div>
-        </div>
+            <h3>EnquiryFlow</h3>
+            <p class="proj-kicker">Sales enquiry and technical drawing extraction</p>
+            <p class="proj-desc">Pulls structured JSON out of customer enquiry emails and technical drawings with zero manual data entry. Dual-path routing sends email text to the Claude API and SVG drawings to Claude Vision, each with a confidence score from 0.0 to 1.0.</p>
+            <ul class="proj-metrics">
+              <li><strong><span data-count="0.92" data-dec="2">0</span>+</strong><span>accuracy across 20+ real-world test runs</span></li>
+              <li><strong>&lt;<span data-count="30">0</span>s</strong><span>per enquiry</span></li>
+            </ul>
+            <div class="tags"><span>Claude API</span><span>Claude Vision</span><span>n8n</span><span>Gmail API</span><span>Google Sheets</span></div>
+          </article>
 
-        <div class="timeline-item reveal">
-          <div class="timeline-dot edu-dot"></div>
-          <div class="timeline-content">
-            <div class="timeline-meta">
-              <span class="timeline-date">Sep. 2023 – Jul. 2025</span>
-              <span class="timeline-type edu">Education</span>
+          <!-- TriagePilot -->
+          <article class="proj reveal">
+            <div class="proj-top">
+              <span class="proj-n">P.04</span><span class="proj-date">Sep. 2026</span>
+              <div class="proj-links"><a href="https://github.com/roger-rkd/TriagePilot" target="_blank" rel="noopener" aria-label="TriagePilot on GitHub"><svg><use href="#i-gh"/></svg>Code</a></div>
             </div>
-            <h3>Computing Science, M.Sc.</h3>
-            <h4>University of Glasgow · Glasgow, United Kingdom</h4>
-            <p class="timeline-course">
-              Coursework: Programming and Systems Development, Machine Learning and AI for Data Scientists,
-              Deep Learning, Big Data Systems, Secured Software Engineering, Internet Technology
-            </p>
-            <div class="timeline-tags">
-              <span>Machine Learning</span><span>Deep Learning</span><span>Big Data</span><span>AI</span>
+            <h3>TriagePilot</h3>
+            <p class="proj-kicker">Matter intake triage on Power Platform</p>
+            <p class="proj-desc">Classifies intake into 4 categories, auto-resolves at 0.7 or above and queues the rest in a filterable Power Apps dashboard. It showed the model overstating confidence on short inputs, which led to the multi-check gate in CaseRelay.</p>
+            <ul class="proj-metrics">
+              <li><strong>0.40 to 0.99</strong><span>confidence range observed</span></li>
+              <li><strong><span data-count="4">0</span></strong><span>root-cause bugs found and fixed</span></li>
+            </ul>
+            <div class="tags"><span>Power Automate</span><span>Dataverse</span><span>Power Fx</span><span>Groq</span><span>Entra ID</span></div>
+          </article>
+
+          <!-- EchoDesk -->
+          <article class="proj reveal">
+            <div class="proj-top">
+              <span class="proj-n">P.05</span><span class="proj-date">Jun. 2026</span>
+              <div class="proj-links"><a href="https://github.com/roger-rkd/EchoDesk" target="_blank" rel="noopener" aria-label="EchoDesk on GitHub"><svg><use href="#i-gh"/></svg>Code</a></div>
             </div>
-          </div>
-        </div>
+            <h3>EchoDesk</h3>
+            <p class="proj-kicker">Customer feedback classification and replies</p>
+            <p class="proj-desc">Classifies sentiment, topic, urgency and key issue against a fixed JSON schema, then drafts a reply whose tone adapts to sentiment and urgency. Two models matched to task complexity.</p>
+            <ul class="proj-metrics">
+              <li><strong><span data-count="4">0</span></strong><span>schema-validated fields</span></li>
+              <li><strong><span data-count="3">0</span></strong><span>automatic retries on malformed output</span></li>
+            </ul>
+            <div class="tags"><span>n8n</span><span>Groq gpt-oss-20b / 120b</span><span>Structured Output Parser</span><span>REST API</span></div>
+          </article>
 
-      </div>
-    </div>
-  </section>
-
-  <!-- CERTIFICATIONS -->
-  <section id="certifications">
-    <div class="section-container">
-      <div class="section-label">// certifications</div>
-      <h2 class="section-title">Certifications and <span class="accent-text">Achievements</span></h2>
-      <div class="certs-grid">
-
-        <div class="cert-card reveal">
-          <div class="cert-icon">
-            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/oracle.svg" alt="Oracle" />
-          </div>
-          <div class="cert-body">
-            <h4>Oracle Cloud Infrastructure 2025 Certified Foundations Associate</h4>
-            <p>1Z0-1085-25 · Oracle</p>
-          </div>
-          <div class="cert-badge">Verified</div>
-        </div>
-
-        <div class="cert-card reveal">
-          <div class="cert-icon">
-            <img src="https://cdn.jsdelivr.net/npm/simple-icons@v10/icons/microsoftazure.svg" alt="Microsoft Azure" />
-          </div>
-          <div class="cert-body">
-            <h4>Microsoft Azure Fundamentals</h4>
-            <p>AZ-900 · Microsoft</p>
-          </div>
-          <div class="cert-badge">Verified</div>
-        </div>
-
-        <div class="cert-card reveal">
-          <div class="cert-icon cert-icon--inline">
-            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="26" height="26">
-              <path d="M12 2L2 19.5h4.5L12 9l5.5 10.5H22L12 2z" fill="rgba(255,255,255,0.65)" />
-              <path d="M7.5 19.5h9" stroke="rgba(255,255,255,0.65)" stroke-width="2" stroke-linecap="round" />
-            </svg>
-          </div>
-          <div class="cert-body">
-            <h4>Claude Code 101, AI Fluency: Framework Foundations</h4>
-            <p>Anthropic</p>
-          </div>
-          <div class="cert-badge">Verified</div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="section-container">
-      <div class="section-label">// contact</div>
-      <h2 class="section-title">Get in <span class="accent-text">Touch</span></h2>
-
-      <p class="contact-intro">
-        Actively looking for AI Engineer, Gen AI Engineer, and Platform / Cloud Engineer roles.
-        If you have an exciting opportunity or just want to talk AI, reach out.
-      </p>
-
-      <div class="contact-links-solo">
-            <a href="mailto:dubeysmail@gmail.com" class="contact-item">
-              <span class="contact-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
-              </span>
-              <span>dubeysmail@gmail.com</span>
-            </a>
-            <a href="tel:+447393109551" class="contact-item">
-              <span class="contact-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
-              </span>
-              <span>(+44) 07393 109551</span>
-            </a>
-            <a href="https://linkedin.com/in/rohitkrdubey/" target="_blank" rel="noopener" class="contact-item">
-              <span class="contact-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-              </span>
-              <span>linkedin.com/in/rohitkrdubey</span>
-            </a>
-            <a href="https://github.com/roger-rkd" target="_blank" rel="noopener" class="contact-item">
-              <span class="contact-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-              </span>
-              <span>github.com/roger-rkd</span>
-            </a>
-            <div class="contact-item no-link">
-              <span class="contact-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
-              </span>
-              <span>Glasgow, United Kingdom</span>
+          <!-- ContractIQ -->
+          <article class="proj reveal">
+            <div class="proj-top">
+              <span class="proj-n">P.06</span><span class="proj-date">Jan. 2026</span>
             </div>
-      </div>
-    </div>
-  </section>
+            <h3>ContractIQ</h3>
+            <p class="proj-kicker">Citation-backed legal contract analysis</p>
+            <p class="proj-desc">A RAG pipeline with clause-aware chunking that refuses to answer when retrieval confidence is too low, built to counter hallucination in generic LLM tools.</p>
+            <ul class="proj-metrics">
+              <li><strong><span data-count="100">0</span>%</strong><span>citation-backed responses</span></li>
+            </ul>
+            <div class="tags"><span>Python</span><span>FastAPI</span><span>ChromaDB</span><span>Streamlit</span></div>
+          </article>
 
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-inner">
-      <div class="footer-logo">RKD<span class="accent">.</span></div>
-      <p class="footer-tagline">Building the future with AI, one system at a time.</p>
-      <div class="footer-links">
-        <a href="https://github.com/roger-rkd" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://linkedin.com/in/rohitkrdubey/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="mailto:dubeysmail@gmail.com">Email</a>
-        <a href="assets/Rohit_Kumar_Dubey_Agentic_AI_Engineer.pdf" target="_blank">Resume</a>
+        </div>
       </div>
-      <p class="footer-copy">© 2026 Er Rohit Kumar Dubey. All rights reserved.</p>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="sec-idx">03 / experience</span>
+          <h2 data-scramble>Where I've worked</h2>
+        </header>
+
+        <div class="xp">
+          <article class="xp-row reveal">
+            <div class="xp-when"><span>Jun. 2024 - Present</span><em class="now">current</em></div>
+            <div class="xp-what">
+              <h3>AI Automation Engineer</h3>
+              <p class="xp-org">Chilos Burger Ltd. · Glasgow</p>
+              <ul>
+                <li>Built end-to-end n8n pipelines across invoicing and payroll, stock and inventory, and customer support, with human-in-the-loop manager routing. Manual processing time fell by <b>40%</b>.</li>
+                <li>Improved demand forecasting accuracy by <b>33%</b> using SQL and Python, with Power BI dashboards on sales trends and peak trading hours.</li>
+                <li>Management asked for a fully automated workflow. I built it with manager review and confidence scoring instead, because AI should not own payroll or billing decisions.</li>
+              </ul>
+              <p class="xp-note">Previously Branch Manager at the same company: staff hiring, onboarding and training, and customer query resolution.</p>
+            </div>
+          </article>
+
+          <article class="xp-row reveal">
+            <div class="xp-when"><span>Sep. 2023 - Jul. 2025</span><em>education</em></div>
+            <div class="xp-what">
+              <h3>M.Sc. Computing Science</h3>
+              <p class="xp-org">University of Glasgow</p>
+              <p class="xp-course">Machine Learning and AI for Data Scientists · Deep Learning · Big Data Systems · Programming and Systems Development · Secured Software Engineering · Internet Technology</p>
+            </div>
+          </article>
+
+          <article class="xp-row reveal">
+            <div class="xp-when"><span>Aug. 2022 - Sep. 2023</span><em>previous</em></div>
+            <div class="xp-what">
+              <h3>Junior DevOps Engineer</h3>
+              <p class="xp-org">BN Technology · Ghaziabad, India</p>
+              <ul>
+                <li>Built CI/CD pipelines with Terraform, Docker and Kubernetes across AWS and Oracle Cloud, cutting deployment time by <b>35%</b> across multiple client-facing platforms.</li>
+                <li>Standardised automated deployment and cloud infrastructure across development and production environments.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- STACK -->
+    <section id="stack" class="section">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="sec-idx">04 / stack</span>
+          <h2 data-scramble>Tools I ship with</h2>
+        </header>
+
+        <div class="stack">
+          <div class="stack-col reveal">
+            <h3>AI &amp; Automation</h3>
+            <ul>
+              <li class="wide">Microsoft Power Platform (Power Automate, Canvas, Power Apps, Dataverse)</li>
+              <li>n8n</li><li>Claude API</li><li>Claude Vision</li><li>Claude Code</li><li>Groq</li><li>LLaMA</li>
+              <li>RAG</li><li>Multi-agent orchestration</li><li>Confidence scoring</li><li>Human-in-the-loop</li>
+              <li>Prompt engineering</li><li>Structured output</li><li>LLM evaluation</li>
+            </ul>
+          </div>
+          <div class="stack-col reveal">
+            <h3>Code &amp; Data</h3>
+            <ul>
+              <li>Python</li><li>FastAPI</li><li>SQL</li><li>PostgreSQL</li><li>Supabase</li><li>pgvector</li><li>ChromaDB</li>
+              <li>REST APIs</li><li>Webhooks</li><li>JSON</li><li>Power Fx</li><li>Streamlit</li><li>Power BI</li><li>Bash</li>
+            </ul>
+          </div>
+          <div class="stack-col reveal">
+            <h3>Cloud &amp; DevOps</h3>
+            <ul>
+              <li>AWS</li><li>Docker</li><li>Kubernetes</li><li>Terraform</li><li>CI/CD</li><li>Git</li><li>Linux</li>
+              <li>Oracle Cloud</li><li>Hetzner VPS</li><li>Cloudflare Tunnel</li><li>Dataverse security roles</li><li>Solutions, environment variables, connection references</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTS -->
+    <section id="certs" class="section">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <span class="sec-idx">05 / certifications</span>
+          <h2 data-scramble>Verified</h2>
+        </header>
+
+        <ul class="certs">
+          <li class="reveal"><a href="https://verify.skilljar.com/c/o7tmmusw9q6m" target="_blank" rel="noopener"><span class="c-name">Claude Code 101</span><span class="c-by">Anthropic</span><svg><use href="#i-arrow"/></svg></a></li>
+          <li class="reveal"><a href="https://verify.skilljar.com/c/ka6dbk23b3fo" target="_blank" rel="noopener"><span class="c-name">AI Fluency: Framework &amp; Foundations</span><span class="c-by">Anthropic</span><svg><use href="#i-arrow"/></svg></a></li>
+          <li class="reveal"><a href="https://badges.n8n.io/e0dd0a65-dcbd-4435-b658-70aea298c560#acc.GMasKSyO" target="_blank" rel="noopener"><span class="c-name">n8n Essentials</span><span class="c-by">n8n</span><svg><use href="#i-arrow"/></svg></a></li>
+          <li class="reveal"><a href="https://badges.n8n.io/175e56ee-01ab-491d-80db-9db5d5285464#acc.LpDMBPoH" target="_blank" rel="noopener"><span class="c-name">API &amp; Connected Workflows</span><span class="c-by">n8n</span><svg><use href="#i-arrow"/></svg></a></li>
+          <li class="reveal"><a href="https://badges.n8n.io/6b80524e-75a0-4a09-8f41-852bd5656973#acc.KCNHR1AP" target="_blank" rel="noopener"><span class="c-name">AI, Testing &amp; Best Practices</span><span class="c-by">n8n</span><svg><use href="#i-arrow"/></svg></a></li>
+          <li class="reveal"><a href="https://www.credly.com/badges/d40b86a0-48bc-4625-b885-b5bcf192474e" target="_blank" rel="noopener"><span class="c-name">Azure Fundamentals (AZ-900)</span><span class="c-by">Microsoft</span><svg><use href="#i-arrow"/></svg></a></li>
+          <li class="reveal"><a href="https://catalog-education.oracle.com/ords/certview/sharebadge_m?id=027AADD6079C8BCCE6B5CA070FBEFF29975DBD793321A36D726A1FFE67920DC9" target="_blank" rel="noopener"><span class="c-name">OCI 2025 Certified Foundations Associate</span><span class="c-by">Oracle</span><svg><use href="#i-arrow"/></svg></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section contact">
+      <div class="wrap">
+        <span class="sec-idx reveal">06 / contact</span>
+        <h2 class="contact-big reveal">Need an AI system that<br/><span class="outline">knows its limits?</span></h2>
+        <p class="contact-sub reveal">Looking for AI Engineer, AI Automation Engineer and AI Automation Specialist roles. Hybrid, remote or on-site, and I can start immediately.</p>
+        <a class="mail reveal" href="mailto:dubeysmail@gmail.com">dubeysmail@gmail.com<svg><use href="#i-arrow"/></svg></a>
+        <div class="socials reveal">
+          <a href="https://www.linkedin.com/in/rohitkrdubey/" target="_blank" rel="noopener"><svg><use href="#i-li"/></svg>LinkedIn</a>
+          <a href="https://github.com/roger-rkd" target="_blank" rel="noopener"><svg><use href="#i-gh"/></svg>GitHub</a>
+          <a href="assets/Rohit_Kumar_Dubey_Agentic_AI_Engineer.pdf" target="_blank" rel="noopener"><svg><use href="#i-arrow"/></svg>Resume (PDF)</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span>© 2026 Rohit Kumar Dubey</span>
+      <span class="foot-mid">Every decision logged. Every edge case escalated.</span>
+      <a href="#top">Back to top ↑</a>
     </div>
   </footer>
 
-  <script src="main.js"></script>
+  <script src="main.js?v=3"></script>
 </body>
 </html>
